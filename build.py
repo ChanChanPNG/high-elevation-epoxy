@@ -1,5 +1,5 @@
 from pathlib import Path
-import json
+from shutil import copyfile
 p=Path(__file__).parent
 base='/assets/'
 images={'logo': 'logo.png', 'hero': 'hero.jpg', 'garage': 'garage.jpg', 'flake': 'flake.png', 'deck': 'deck.jpg', 'painting': 'painting.jpg'}
@@ -23,5 +23,15 @@ for route,parts in policies.items():
  d=p/route;d.mkdir(exist_ok=True)
  content='<main id="main" class="wrap legal section"><a class="text-link" href="/">← Back to the website</a><span class="eyebrow">LEGAL & COMPLIANCE / CLIENT PREVIEW</span><h1>'+legal[route]+'</h1><p class="notice">Draft for review. Operational details will be finalized before public launch.</p>'+''.join(f'<section><h2>{h}</h2><p>{t}</p></section>' for h,t in parts)+'<div class="legal-links">'+''.join(f'<a href="/{k}/">{v}</a>' for k,v in legal.items())+'</div></main>'
  (d/'index.html').write_text(page(legal[route],content))
-(p/'package.json').write_text(json.dumps({'name':'high-elevation-epoxy-v1','version':'1.0.0','private':True,'scripts':{'dev':'python3 -m http.server 5173','build':'python3 build.py'}},indent=2))
-(p/'vercel.json').write_text(json.dumps({'cleanUrls':True,'trailingSlash':True,'headers':[{'source':'/(.*)','headers':[{'key':'X-Robots-Tag','value':'noindex, nofollow'}]}]},indent=2))
+
+# Publish only the generated pages and browser assets.
+out = p / 'public'
+out.mkdir(exist_ok=True)
+for route in ['', *policies]:
+    (out / route).mkdir(exist_ok=True)
+    copyfile(p / route / 'index.html', out / route / 'index.html')
+for name in ('styles.css', 'motion.css', 'script.js', 'motion.js'):
+    copyfile(p / name, out / name)
+(out / 'assets').mkdir(exist_ok=True)
+for name in [*images.values(), 'wayfinder-creative-logo.png']:
+    copyfile(p / 'assets' / name, out / 'assets' / name)

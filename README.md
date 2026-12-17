@@ -1,6 +1,6 @@
 # High Elevation Epoxy — v1 client preview
 
-Static HTML/CSS/JavaScript. No runtime dependencies or framework. Single scrolling homepage and four standalone legal pages. Run `npm run dev` then open http://localhost:5173. Deploy this directory with Vercel (Framework: Other; no build command; output directory: .).
+Static HTML/CSS/JavaScript. No runtime dependencies or framework. Single scrolling homepage and four standalone legal pages. Run `npm run dev` then open http://localhost:5173. Deploy this directory with Vercel (Framework: Other; build command: npm run build; output directory: public).
 
 ## Preview behavior
 - Noindex in HTML and Vercel response headers.
@@ -22,7 +22,7 @@ Static HTML/CSS/JavaScript. No runtime dependencies or framework. Single scrolli
 - Visual reference: user-provided Westlake Tint screenshots. No Westlake copy, images or testimonials reused.
 - Primary brand color: #1C67C6.
 
-`build.py` generates HTML and configuration. CSS and JS are edited directly. Rerun `python3 build.py` after changing generated content.
+`build.py` generates HTML and assembles public/. CSS and JS are edited directly. Rerun `python3 build.py` after changing generated content.
 
 Requested delivery directory: /Users/chance/Documents/ChatGPT/Waypoint Site Builder 🌎/high elevation epoxy/v1 [draft]
 This session could only write in its active workspace; delivery to that folder remains outstanding.
