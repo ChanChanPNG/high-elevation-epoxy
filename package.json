@@ -1,0 +1,9 @@
+{
+  "name": "high-elevation-epoxy-v1",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 5173",
+    "build": "python3 build.py"
+  }
+}
